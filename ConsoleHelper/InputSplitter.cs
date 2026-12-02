@@ -1,4 +1,5 @@
-﻿using System.Text.RegularExpressions;
+﻿using System.Diagnostics.Metrics;
+using System.Text.RegularExpressions;
 
 namespace ConsoleHelper
 {
@@ -122,6 +123,21 @@ namespace ConsoleHelper
         public static string[] SplitIntoRows(string input)
         {
             return input.Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
+        }
+
+        public static List<int> SplitIntoSingleInts(string input)
+        {
+            var rows = SplitIntoRows(input);
+
+            var list = new List<int>();
+
+            foreach (var row in rows)
+            {
+
+                list.Add(int.Parse(row.ToString()));
+            }
+
+            return list;
         }
     }
 }
