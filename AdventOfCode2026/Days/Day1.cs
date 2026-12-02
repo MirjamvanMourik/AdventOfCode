@@ -3,7 +3,7 @@ using ConsoleHelper;
 
 namespace AdventOfCode2026.Days
 {
-    public class Day1 : IDay
+    public class Day1(bool debug = false) : IDay
     {
         long IDay.Day => 1;
         string IDay.Title => "Dusty Shed";

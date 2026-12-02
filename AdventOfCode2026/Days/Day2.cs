@@ -1,11 +1,9 @@
 ﻿using AdventOfCode2026.Input;
 using ConsoleHelper;
-using Microsoft.Extensions.Primitives;
-using System.Diagnostics;
 
 namespace AdventOfCode2026.Days
 {
-    public class Day2 : IDay
+    public class Day2(bool debug = false) : IDay
     {
         long IDay.Day => 2;
         string IDay.Title => "Fulminating Farmland";
@@ -13,14 +11,13 @@ namespace AdventOfCode2026.Days
 
         public long GetFirstAnswer()
         {
-            return CalculateDistance(Day2Program.Input);
+            return CalculateDistance(Day2Program.Input, debug);
         }
 
         public long GetSecondAnswer()
         {
             var input = Day2Program.Input;
             var currentIndex = 0;
-            var debug = false;
 
             if (debug)
             {
