@@ -10,17 +10,6 @@ namespace AdventOfCode2026.Days
         long IDay.Day => 2;
         string IDay.Title => "Fulminating Farmland";
         readonly string Pattern = "roygbv";
-        readonly int PatternLength = 6; // Cache pattern length
-        readonly Dictionary<char, int> PatternIndexCache = new(); // Cache pattern indices
-
-        public Day2()
-        {
-            // Pre-cache pattern indices for O(1) lookups
-            for (int i = 0; i < Pattern.Length; i++)
-            {
-                PatternIndexCache[Pattern[i]] = i;
-            }
-        }
 
         public long GetFirstAnswer()
         {
@@ -29,13 +18,13 @@ namespace AdventOfCode2026.Days
 
         public long GetSecondAnswer()
         {
-            var input = new List<char>(Day2Program.Input);
+            var input = Day2Program.Input;
             var currentIndex = 0;
-            var debug = true;
+            var debug = false;
 
             if (debug)
             {
-                Console.WriteLine($"Original Program: {string.Concat(input)}");
+                Console.WriteLine($"Original Program: {input}");
             }
 
             if (input[0] != Pattern[0])
@@ -45,50 +34,49 @@ namespace AdventOfCode2026.Days
                     var index = input.IndexOf(p);
                     if (index >= 0)
                     {
-                        input.RemoveAt(index);
-                        input.Insert(currentIndex, p);
+                        input = input.Remove(index, 1).Insert(currentIndex, p.ToString());
                         break;
                     }
                 }
             }
-
-            for (int i = 0; i < input.Count; i++)
+            
+            foreach (char _ in input)
             {
-                currentIndex = i;
-                var currentPatternIndex = PatternIndexCache[input[currentIndex]];
+                var subInput = input[(currentIndex + 1)..];
+                var currentPatternIndex = Pattern.IndexOf(input[currentIndex]);
                 var farthestChar = Pattern[0];
-                var farthestIndex = -1;
+                var farthestIndex = 0;
                 var farthestDistance = 0;
 
-                // Look for farthest character in remaining input
-                for (int j = currentIndex + 1; j < input.Count; j++)
+                foreach (var p in Pattern)
                 {
-                    var p = input[j];
-                    var distance = CalculateDistanceByIndex(PatternIndexCache[p], currentPatternIndex);
-
-                    if (distance > farthestDistance)
+                    if (subInput.Contains(p))
                     {
-                        farthestDistance = distance;
-                        farthestChar = p;
-                        farthestIndex = j;
+                        var distance = CalculateDistanceByIndex(Pattern.IndexOf(p), currentPatternIndex);
+
+                        if (distance > farthestDistance)
+                        {
+                            farthestDistance = distance;
+                            farthestChar = p;
+                            farthestIndex = subInput.IndexOf(p) + currentIndex + 1;
+                        }
                     }
                 }
 
-                // Move farthest character to next position if found
-                if (farthestIndex > currentIndex)
+                if (subInput.Contains(farthestChar))
                 {
-                    var charToMove = input[farthestIndex];
-                    input.RemoveAt(farthestIndex);
-                    input.Insert(currentIndex + 1, charToMove);
+                    input = input.Remove(farthestIndex, 1).Insert(currentIndex + 1, farthestChar.ToString());
                 }
+
+                currentIndex++;
             }
 
             if (debug)
             {
-                Console.WriteLine($"New Program: {string.Concat(input)}");
+                Console.WriteLine($"New Program: {input}");
             }
 
-            return CalculateDistance(string.Concat(input), true);
+            return CalculateDistance(input, debug);
         }
 
         private long CalculateDistance(string input, bool debug = false)
@@ -104,7 +92,7 @@ namespace AdventOfCode2026.Days
 
             foreach (char c in input)
             {
-                var currentIndex = PatternIndexCache[c];
+                var currentIndex = Pattern.IndexOf(c);
 
                 var distance = CalculateDistanceByIndex(currentIndex, lastIndex);
 
