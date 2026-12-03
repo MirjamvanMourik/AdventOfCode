@@ -29,6 +29,37 @@
 #####
 #####
 #####";
+        public static readonly string Part2Example1Square = @"
+.#...
+....#
+.....
+#....
+...#.";
+
+        public static readonly string Part2Example6Squares = @"
+..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#..";
+
+        public static readonly string Part2Example5Squares = @"
+#.###
+.##.#
+##.##
+.#.#.
+.##.#";
+
+        public static readonly string Part2Example196Squares = @"
+#######
+#######
+#######
+#######
+#######
+#######
+#######";
 
         public static readonly string Input = @"
 ..........#.....................#...........#..#.....................#........#...................#..........................................

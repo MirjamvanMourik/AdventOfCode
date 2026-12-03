@@ -8,7 +8,7 @@ namespace AdventOfCode2026.Extras
         private int RowCount = 0;
         private int ColCount = 0;
 
-        public long FindPerfectAlignedSquares(List<List<string>> input, bool printMap = false)
+        public long FindPerfectAlignedSquares(List<List<string>> input, bool printMap = false, bool includeRotatedSquares = false)
         {
             long amountOfPerfectSquares = 0;
 
@@ -28,6 +28,11 @@ namespace AdventOfCode2026.Extras
 
                     var distance = Math.Min(RowCount - r - 1, ColCount - c - 1);
                     amountOfPerfectSquares += pos.CountPerfectAlignedSquaresFromThisPosition(distance, Map, RowCount, ColCount);
+
+                    if (includeRotatedSquares)
+                    {
+                        amountOfPerfectSquares += pos.CountPerfectRotatedSquaresFromThisPosition(Map, RowCount, ColCount);
+                    }
                 }
             }
 

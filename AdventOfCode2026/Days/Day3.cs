@@ -19,11 +19,10 @@ namespace AdventOfCode2026.Days
 
         public long GetSecondAnswer()
         {
-            var input = InputSplitter.SplitLinesToInt(Day0Base.Example);
+            var input = InputSplitter.SplitLinesToString(Day3TreeMap.Input);
 
-            var total = 0L;
-
-            return 0;
+            var grid = new Day3Map();
+            return grid.FindPerfectAlignedSquares(input, false, true);
         }
     }
 }
