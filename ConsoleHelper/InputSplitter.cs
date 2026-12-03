@@ -61,7 +61,10 @@ namespace ConsoleHelper
 
                 foreach (var letter in row)
                 {
-                    letters.Add(letter.ToString());
+                    if (!char.IsWhiteSpace(letter))
+                    {
+                        letters.Add(letter.ToString());
+                    }
                 }
 
                 list.Add(letters);

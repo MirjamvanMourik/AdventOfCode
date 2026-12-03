@@ -3,11 +3,11 @@
     public static class Day0Base
     {
         public static readonly string Example = @"
-Testing
-This";
+12345
+12345";
 
         public static readonly string Input = @"
-Testing
-That";
+12345
+12345";
     }
 }
