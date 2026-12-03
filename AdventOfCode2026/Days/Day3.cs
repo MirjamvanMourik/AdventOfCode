@@ -6,7 +6,7 @@ namespace AdventOfCode2026.Days
 {
     public class Day3(bool debug = false) : IDay
     {
-        long IDay.Day => 2;
+        long IDay.Day => 3;
         string IDay.Title => "Foggy Forest";
 
         public long GetFirstAnswer()
